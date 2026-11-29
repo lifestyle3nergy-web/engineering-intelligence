@@ -1,0 +1,99 @@
+{
+  "catalogue_version": "1.0.0",
+  "state": "PARTIAL",
+  "purpose": "Describe registry authority, ownership boundaries, evidence requirements, and lifecycle. This catalogue is descriptive; it does not grant write or admission authority.",
+  "updated_at": "2026-11-29",
+  "registries": [
+    {
+      "registry_id": "repository-inventory",
+      "path": "./repositories/repository-inventory.json",
+      "authority": "TWGT identity and repository inventory boundary",
+      "status": "EXISTING",
+      "write_policy": "controlled reconciliation; preserve source endpoint and observation timestamp",
+      "known_limitations": [
+        "Current inventory is PUBLIC_SCOPE_ONLY and contains 180 records.",
+        "Organization-scoped repository search returned 206 results; the difference is not yet reconciled because collection scopes/endpoints differ."
+      ]
+    },
+    {
+      "registry_id": "inventory-reconciliation",
+      "path": "./repositories/inventory-reconciliation.json",
+      "authority": "Engineering Intelligence reconciliation evidence",
+      "status": "EXISTING",
+      "write_policy": "append observations; do not replace historical snapshots"
+    },
+    {
+      "registry_id": "adr",
+      "path": "../governance/adr-registry.json",
+      "authority": "Central ADR allocation",
+      "status": "EXISTING",
+      "write_policy": "single controlled allocation path; human-reviewed change; never reuse retired numbers",
+      "known_limitations": [
+        "ADR-0033 is recorded as proven absent and requires human reconciliation before allocation."
+      ]
+    },
+    {
+      "registry_id": "investigation-queue",
+      "path": "./investigation-queue.json",
+      "authority": "Engineering Intelligence investigation tracking",
+      "status": "EXISTING",
+      "write_policy": "append evidence-backed items; close only after verification"
+    },
+    {
+      "registry_id": "forms",
+      "path": "./forms/manifest.json",
+      "authority": "Engineering Intelligence intake/playbook catalogue",
+      "status": "NEW_PROPOSED",
+      "write_policy": "schema validation and staging only; human review and explicit authorization required before persistence"
+    },
+    {
+      "registry_id": "form-record-schema",
+      "path": "./forms/form-record.schema.json",
+      "authority": "Engineering Intelligence staged form contract",
+      "status": "NEW_PROPOSED",
+      "write_policy": "versioned schema; reject unknown fields; no direct persistence"
+    },
+    {
+      "registry_id": "evidence",
+      "path": "../governance/evidence-policy.md",
+      "authority": "Evidence classification and review policy",
+      "status": "EXISTING",
+      "write_policy": "preserve provenance and evidence class"
+    },
+    {
+      "registry_id": "capabilities",
+      "path": "./capabilities/",
+      "authority": "Capability candidate catalogue",
+      "status": "EXISTING_PARTIAL",
+      "write_policy": "candidate records are not grants; grants require the separate authorization boundary"
+    },
+    {
+      "registry_id": "remediation",
+      "path": "./templates/remediation.json",
+      "authority": "Remediation template only",
+      "status": "EXISTING_TEMPLATE_ONLY",
+      "write_policy": "template is not an operational remediation registry"
+    },
+    {
+      "registry_id": "knowledge",
+      "path": "../",
+      "authority": "Engineering Intelligence evidence atlas and research knowledge",
+      "status": "EXISTING",
+      "write_policy": "curated documentation; claims retain evidence class and source"
+    }
+  ],
+  "non_authorities": [
+    "AI agents and model outputs",
+    "vector or semantic search indexes",
+    "evidence collectors",
+    "CI status alone",
+    "form submissions before review and authorization"
+  ],
+  "catalogue_rules": [
+    "A registry path does not prove that a runtime service is deployed.",
+    "A template does not prove that an operational registry exists.",
+    "A search index is derived data, not the canonical record.",
+    "Unknown controls remain UNKNOWN or NOT OBSERVED; they are not treated as disabled.",
+    "No form or agent may self-authorize a write, admission, merge, or deployment."
+  ]
+}
