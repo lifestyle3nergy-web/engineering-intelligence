@@ -27,6 +27,34 @@
       "subject": "embedding-provider",
       "action_required": "HUMAN_SELECT_PROVIDER",
       "reason": "semantic:false in current slice; real provider blocked pending acceptance criteria"
+    },
+    {
+      "id": "INV-005",
+      "subject": "organization repository inventory reconciliation",
+      "action_required": "RECONCILE_SOURCE_SCOPES",
+      "reason": "206 organization-scoped search results versus 180 PUBLIC_SCOPE_ONLY inventory records; endpoint and scope differ, so 26 is a delta signal rather than confirmed missing repositories",
+      "evidence": "registry/reconciliation/organization-inventory-2026-11-29.json",
+      "canonical_inventory_modified": false
+    },
+    {
+      "id": "INV-006",
+      "subject": "twgt-bridge scheduled evidence publication",
+      "action_required": "HUMAN_REVIEW_PUBLICATION_POLICY",
+      "reason": "latest inspected harvest reached EVIDENCE_READY but publication push was rejected non-fast-forward; publication policy and remote branch reconciliation need review",
+      "evidence": "https://github.com/lifestyle3nergy-web/twgt-bridge/actions/runs/46200737548"
+    },
+    {
+      "id": "INV-007",
+      "subject": "twgt-schema-gate test command",
+      "action_required": "ALIGN_TEST_ENTRYPOINT",
+      "reason": "package test script is a deliberate failing placeholder while contract-tests fixtures and suites exist; map the real test runner and verify local/CI parity"
+    },
+    {
+      "id": "INV-008",
+      "subject": "TWGT- dependency audit",
+      "action_required": "REVIEW_DEPENDENCY_TREE",
+      "reason": "inspected Dependabot PR audit reported three high and nine moderate vulnerabilities; identify fixed versions and rerun supported checks without force-upgrading",
+      "evidence": "https://github.com/lifestyle3nergy-web/TWGT-/actions/runs/45177418018"
     }
   ]
 }
