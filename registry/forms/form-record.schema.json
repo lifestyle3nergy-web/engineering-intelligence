@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lifestyle3nergy:registry:form-record@1.0.0",
+  "title": "Engineering Intelligence staged form record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "idempotency_key",
+    "form_id",
+    "schema_version",
+    "target_registry",
+    "record_type",
+    "submission_state",
+    "authorization_state",
+    "persistence_outcome",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]+$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "form_id": {
+      "type": "string",
+      "enum": [
+        "repository-intake",
+        "ownership",
+        "security-profile",
+        "vulnerability-intake",
+        "secret-remediation",
+        "artifact-provenance",
+        "evidence-review",
+        "architecture-change",
+        "operational-review"
+      ]
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "target_registry": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "record_type": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "submitter": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "owner": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "source_refs": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "evidence_class",
+          "captured_at"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "evidence_class": {
+            "type": "string",
+            "enum": [
+              "FACT",
+              "CLAIM",
+              "INFERENCE",
+              "HYPOTHESIS",
+              "FORECAST",
+              "ADVOCACY",
+              "UNKNOWN"
+            ]
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "source_revision": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "submission_state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "SUBMITTED",
+        "VALIDATED",
+        "HELD",
+        "APPROVED",
+        "PUBLISHED",
+        "SUPERSEDED",
+        "RETIRED",
+        "REJECTED"
+      ]
+    },
+    "authorization_state": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUESTED",
+        "REQUESTED",
+        "AUTHORIZED",
+        "DENIED",
+        "REVOKED"
+      ]
+    },
+    "persistence_outcome": {
+      "type": "string",
+      "enum": [
+        "NOT_ATTEMPTED",
+        "SUCCEEDED",
+        "FAILED",
+        "UNKNOWN"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "APPROVE",
+            "HOLD",
+            "REJECT"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "decision_ref": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "authorized_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "expected_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "observed_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
