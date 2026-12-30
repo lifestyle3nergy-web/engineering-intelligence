@@ -1,0 +1,329 @@
+{
+  "record_id": "INV-OWNER-SEARCH-2026-12-31",
+  "state": "PROVISIONAL_SEARCH_RECONCILIATION",
+  "evidence_class": "EXECUTED_SEARCH_SNAPSHOT",
+  "observed_at": "2026-12-31",
+  "owner": "lifestyle3nergy-web",
+  "source": {
+    "kind": "GitHub repository search",
+    "query": "user:lifestyle3nergy-web",
+    "pages": [
+      {
+        "page": 1,
+        "records": 100
+      },
+      {
+        "page": 2,
+        "records": 100
+      },
+      {
+        "page": 3,
+        "records": 28
+      }
+    ],
+    "unique_repository_ids": 228,
+    "public_records": 225,
+    "restricted_records_excluded": 3
+  },
+  "baseline": {
+    "path": "registry/repositories/repository-inventory.json@main",
+    "public_records": 180
+  },
+  "comparison": {
+    "added_public_records": 45,
+    "retained_public_records": 180,
+    "no_longer_returned_public_records": 0,
+    "added_public_repositories": [
+      {
+        "repo_id": 1447440140,
+        "full_name": "lifestyle3nergy-web/agent-plugins",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482355895,
+        "full_name": "lifestyle3nergy-web/awesome",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482410470,
+        "full_name": "lifestyle3nergy-web/awesome-android",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482377881,
+        "full_name": "lifestyle3nergy-web/awesome-book-of-knowledge",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1482371211,
+        "full_name": "lifestyle3nergy-web/awesome-build-your-own",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1482400501,
+        "full_name": "lifestyle3nergy-web/awesome-currated-lists",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482363770,
+        "full_name": "lifestyle3nergy-web/awesome-design-patterns",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1482366707,
+        "full_name": "lifestyle3nergy-web/awesome-flutter",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1482383528,
+        "full_name": "lifestyle3nergy-web/awesome-go",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482403299,
+        "full_name": "lifestyle3nergy-web/awesome-java",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1447880677,
+        "full_name": "lifestyle3nergy-web/awesome-neo4j",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1482381143,
+        "full_name": "lifestyle3nergy-web/awesome-python",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1508921456,
+        "full_name": "lifestyle3nergy-web/Awesome-REA",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482373947,
+        "full_name": "lifestyle3nergy-web/awesome-selfhosted",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1468238558,
+        "full_name": "lifestyle3nergy-web/broker",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1456168731,
+        "full_name": "lifestyle3nergy-web/citeas-api",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1447878884,
+        "full_name": "lifestyle3nergy-web/diffbot-neo4j-import",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482340517,
+        "full_name": "lifestyle3nergy-web/gh-actions-cache",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482352809,
+        "full_name": "lifestyle3nergy-web/gh-changelog",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482341340,
+        "full_name": "lifestyle3nergy-web/gh-image",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482342762,
+        "full_name": "lifestyle3nergy-web/gh-infra",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482350687,
+        "full_name": "lifestyle3nergy-web/gh-label",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482333353,
+        "full_name": "lifestyle3nergy-web/gh-markdown-preview",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1482328807,
+        "full_name": "lifestyle3nergy-web/gh-observer",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482339241,
+        "full_name": "lifestyle3nergy-web/gh-profile",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1482368971,
+        "full_name": "lifestyle3nergy-web/github-cheat-sheet",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1483039073,
+        "full_name": "lifestyle3nergy-web/ladybug-memory-rs",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1468237174,
+        "full_name": "lifestyle3nergy-web/meshlink-wifi-gateway",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1447870222,
+        "full_name": "lifestyle3nergy-web/neo4j-mobile-android",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1456167664,
+        "full_name": "lifestyle3nergy-web/oadoi",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1456174819,
+        "full_name": "lifestyle3nergy-web/openalex-ingest",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1456140056,
+        "full_name": "lifestyle3nergy-web/openalex-mcp-server",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1456163672,
+        "full_name": "lifestyle3nergy-web/openalex-sources",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1456171578,
+        "full_name": "lifestyle3nergy-web/openalex-text-api",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1456166517,
+        "full_name": "lifestyle3nergy-web/openalex-unpaywall-extension",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1456164675,
+        "full_name": "lifestyle3nergy-web/openalex-walden",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1468237652,
+        "full_name": "lifestyle3nergy-web/operator-dashboard",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1449839774,
+        "full_name": "lifestyle3nergy-web/package-preview",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1449840229,
+        "full_name": "lifestyle3nergy-web/packages",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1447876369,
+        "full_name": "lifestyle3nergy-web/redis-index",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1468246254,
+        "full_name": "lifestyle3nergy-web/starlink",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1448111101,
+        "full_name": "lifestyle3nergy-web/tagdrop",
+        "default_branch": "master",
+        "archived": false
+      },
+      {
+        "repo_id": 1467595220,
+        "full_name": "lifestyle3nergy-web/ufo-cli",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1474362208,
+        "full_name": "lifestyle3nergy-web/upload-artifact",
+        "default_branch": "main",
+        "archived": false
+      },
+      {
+        "repo_id": 1475575084,
+        "full_name": "lifestyle3nergy-web/zorin-connect-android",
+        "default_branch": "master",
+        "archived": false
+      }
+    ],
+    "no_longer_returned_public_repositories": []
+  },
+  "interpretation": "The GitHub search snapshot identifies 45 public repository IDs not present in the 180-record committed public baseline, with no baseline IDs absent from this search result. This is a reproducible search-result comparison, not the Phase 1 authenticated user/repos inventory: exact default-branch HEAD SHAs have not been captured for the 225 public results, and GitHub search indexing/scope is not equivalent to the workflow's paginated owner endpoint.",
+  "restricted_scope": {
+    "status": "HELD",
+    "count_disclosed": false,
+    "reason": "Restricted repository identities and metadata are excluded from this public observation."
+  },
+  "phase1_status": "HELD",
+  "required_follow_up": [
+    "Run PR #74 workflow with the separately configured read-only REPOSITORY_INVENTORY_READ_TOKEN.",
+    "Capture exact default-branch HEAD SHA for every public repository.",
+    "Validate complete pagination and API rate-limit budget.",
+    "Reconcile the resulting Phase 1 artifact by immutable repository ID before changing canonical inventory.",
+    "Keep fork-parent verification under PR #69; do not infer authoritative lineage from search results."
+  ],
+  "write_boundary": {
+    "canonical_inventory_modified": false,
+    "repository_records_admitted": false,
+    "authorization_required_for_inventory_update": true
+  }
+}
