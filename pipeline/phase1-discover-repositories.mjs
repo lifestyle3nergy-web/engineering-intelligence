@@ -90,7 +90,6 @@ async function main() {
   const outputDirectory = requireOutputDirectory();
   const all = enumerateOwnedRepositories();
   const publicRepositories = all.filter(repository => repository.private === false);
-  const restrictedDetected = all.some(repository => repository.private === true);
   const unknownVisibilityDetected = all.some(repository =>
     repository.private !== true && repository.private !== false
   );
