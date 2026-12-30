@@ -30,3 +30,9 @@ jobs:
           if len(ids) != len(set(ids)): raise SystemExit("duplicate EPR identifier")
           print({"state":"VALIDATED","records":len(ids)})
           PY
+
+      - name: Validate Phase 1 discovery modules
+        run: |
+          node --check pipeline/phase1-discovery-core.mjs
+          node --check pipeline/phase1-discover-repositories.mjs
+          node --test validation/phase1-discovery.test.mjs
