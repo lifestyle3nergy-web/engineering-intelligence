@@ -2,7 +2,7 @@
   "catalogue_version": "1.0.0",
   "state": "PARTIAL",
   "purpose": "Describe registry authority, ownership boundaries, evidence requirements, and lifecycle. This catalogue is descriptive; it does not grant write or admission authority.",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-31",
   "registries": [
     {
       "registry_id": "repository-inventory",
@@ -11,8 +11,10 @@
       "status": "EXISTING",
       "write_policy": "controlled reconciliation; preserve source endpoint and observation timestamp",
       "known_limitations": [
-        "Current inventory is PUBLIC_SCOPE_ONLY and contains 180 records.",
-        "Organization-scoped repository search returned 206 results; the difference is not yet reconciled because collection scopes/endpoints differ."
+        "Current canonical inventory remains PUBLIC_SCOPE_ONLY and contains 180 records.",
+        "A 2026-12-31 authenticated GitHub repository-search snapshot returned 225 public records; stable-ID comparison found 45 public IDs not in the baseline and no baseline IDs absent from the search result.",
+        "This search snapshot is provisional and is not the Phase 1 owner-endpoint inventory: exact default-branch HEAD SHAs for all public records remain unverified. See ./reconciliation/owner-search-snapshot-2026-12-31.json.",
+        "Restricted inventory remains HELD and is not represented in public output."
       ]
     },
     {
