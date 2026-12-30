@@ -1,0 +1,58 @@
+name: Phase 1 repository discovery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase1-repository-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Read-only repository discovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.REPOSITORY_INVENTORY_READ_TOKEN }}
+      GH_OWNER: lifestyle3nergy-web
+      PHASE1_OUTPUT_DIR: ${{ runner.temp }}/engineering-intelligence-phase1
+    steps:
+      - name: Checkout assessment code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Require read-only inventory credential
+        shell: bash
+        run: |
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::error::REPOSITORY_INVENTORY_READ_TOKEN is not configured; discovery is HELD."
+            exit 1
+          fi
+
+      - name: Validate discovery modules
+        run: |
+          node --check pipeline/phase1-discovery-core.mjs
+          node --check pipeline/phase1-discover-repositories.mjs
+          node --test validation/phase1-discovery.test.mjs
+
+      - name: Discover and reconcile public repositories
+        run: node pipeline/phase1-discover-repositories.mjs
+
+      - name: Publish public-only assessment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: engineering-intelligence-phase1-public-inventory
+          path: |
+            ${{ runner.temp }}/engineering-intelligence-phase1/public-repository-inventory.json
+            ${{ runner.temp }}/engineering-intelligence-phase1/phase1-reconciliation-report.json
+          if-no-files-found: error
+          retention-days: 14
