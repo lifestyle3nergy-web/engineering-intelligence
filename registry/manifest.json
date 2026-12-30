@@ -15,13 +15,25 @@
     "automation": "./templates/automation.json",
     "integration": "./templates/integration.json"
   },
+  "catalogue": "./catalogue.json",
+  "forms": {
+    "manifest": "./forms/manifest.json",
+    "record_schema": "./forms/form-record.schema.json",
+    "documentation": "../docs/forms/README.md",
+    "playbook": "../docs/forms/PLAYBOOK.md"
+  },
+  "reconciliation": {
+    "organization_inventory": "./reconciliation/organization-inventory-2026-11-29.json"
+  },
   "held_items": [
     "G03 canonical-vs-bytes (BLOCKED)",
     "G04 fixtures execution (BLOCKED)",
     "M05: External embedding provider not selected. Using hash fallback.",
     "human-approval (separate authorization)",
     "remediation-auto-linking (HOLD per C6)",
-    "semantic-embeddings (requires provider + acceptance criteria)"
+    "semantic-embeddings (requires provider + acceptance criteria)",
+    "organization inventory delta (26 search-result difference; source-scope reconciliation required)",
+    "forms runtime and persistence adapter (documentation/schema only; not implemented)"
   ],
   "investigation_queue": "./investigation-queue.json",
   "adr_catalog": {

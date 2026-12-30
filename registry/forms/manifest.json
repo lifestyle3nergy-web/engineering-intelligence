@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "state": "PROPOSED",
+  "authority": "engineering-intelligence-playbooks",
+  "admission_authority": "TWGT",
+  "forms": [
+    {
+      "form_id": "repository-intake",
+      "target_registry": "repository-inventory",
+      "record_type": "repository",
+      "purpose": "Capture repository identity, visibility, default branch, provenance, and lifecycle."
+    },
+    {
+      "form_id": "ownership",
+      "target_registry": "ownership",
+      "record_type": "ownership-assignment",
+      "purpose": "Capture accountable owner, steward, reviewer, and escalation route."
+    },
+    {
+      "form_id": "security-profile",
+      "target_registry": "security-posture",
+      "record_type": "security-observation",
+      "purpose": "Record observed security controls and explicit unknowns."
+    },
+    {
+      "form_id": "vulnerability-intake",
+      "target_registry": "vulnerability",
+      "record_type": "vulnerability-record",
+      "purpose": "Capture advisory, affected component, severity source, and exposure evidence."
+    },
+    {
+      "form_id": "secret-remediation",
+      "target_registry": "remediation",
+      "record_type": "secret-remediation",
+      "purpose": "Track suspected or confirmed secret exposure without storing secret material."
+    },
+    {
+      "form_id": "artifact-provenance",
+      "target_registry": "artifacts",
+      "record_type": "artifact-provenance",
+      "purpose": "Bind artifact identity to source revision, build, and provenance."
+    },
+    {
+      "form_id": "evidence-review",
+      "target_registry": "evidence",
+      "record_type": "evidence-review",
+      "purpose": "Review provenance, evidence class, freshness, and integrity."
+    },
+    {
+      "form_id": "architecture-change",
+      "target_registry": "adr",
+      "record_type": "architecture-decision",
+      "purpose": "Propose a decision and link an existing human-controlled ADR allocation."
+    },
+    {
+      "form_id": "operational-review",
+      "target_registry": "services",
+      "record_type": "service-review",
+      "purpose": "Record service state, incidents, measurements, and follow-up."
+    }
+  ],
+  "record_schema": "./form-record.schema.json",
+  "workflow_document": "../../docs/forms/PLAYBOOK.md",
+  "submission_document": "../../docs/forms/README.md",
+  "write_policy": {
+    "direct_persistence": false,
+    "human_review_required": true,
+    "explicit_authorization_required": true,
+    "read_back_verification_required": true,
+    "append_audit_event_required": true
+  },
+  "lifecycle": [
+    "DRAFT",
+    "SUBMITTED",
+    "VALIDATED",
+    "HELD",
+    "APPROVED",
+    "PUBLISHED",
+    "SUPERSEDED",
+    "RETIRED",
+    "REJECTED"
+  ],
+  "authorization_states": [
+    "NOT_REQUESTED",
+    "REQUESTED",
+    "AUTHORIZED",
+    "DENIED",
+    "REVOKED"
+  ],
+  "persistence_outcomes": [
+    "NOT_ATTEMPTED",
+    "SUCCEEDED",
+    "FAILED",
+    "UNKNOWN"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "record_id": "INV-ORG-INVENTORY-2026-11-29",
+  "state": "RECONCILIATION_REQUIRED",
+  "evidence_class": "FACT",
+  "observed_at": "2026-11-29",
+  "observations": [
+    {
+      "source": "organization-scoped GitHub repository search",
+      "count": 206,
+      "scope": "lifestyle3nergy-web organization search results",
+      "meaning": "Observed search result count for this investigation."
+    },
+    {
+      "source": "registry/repositories/repository-inventory.json",
+      "count": 180,
+      "scope": "PUBLIC_SCOPE_ONLY inventory snapshot",
+      "meaning": "Existing inventory records."
+    },
+    {
+      "source": "registry/repositories/inventory-reconciliation.json",
+      "count": 180,
+      "scope": "user/repos?affiliation=owner; requested_limit=180",
+      "meaning": "The inventory's declared collection endpoint and historical snapshot count."
+    }
+  ],
+  "arithmetic_difference": 26,
+  "interpretation": "The 26-result difference is a reconciliation signal, not proof of 26 missing repositories. The collection scopes and endpoints differ; visibility, ownership, pagination, archived status, and search semantics must be normalized before changing the canonical inventory.",
+  "required_follow_up": [
+    "Capture the complete paginated result set from each source with timestamp and query parameters.",
+    "Normalize by immutable repository ID and node ID, not repository name alone.",
+    "Compare visibility, owner, fork, archived state, and default branch.",
+    "Classify each difference as scope mismatch, pagination gap, stale record, newly observed repository, or unresolved.",
+    "Update the canonical inventory only after reconciliation and a reviewed evidence record."
+  ],
+  "write_boundary": {
+    "canonical_inventory_modified": false,
+    "repository_records_admitted": false,
+    "authorization_required_for_inventory_update": true
+  }
+}
